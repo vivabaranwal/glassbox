@@ -12,8 +12,8 @@ from __future__ import annotations
 import time
 import random
 from datetime import datetime, timedelta
-from schemas.graph_state import GraphState
-from core.sse_logger import sse_log, Channel
+from backend.schemas.graph_state import GraphState
+from backend.core.sse_logger import sse_log, Channel
 
 
 # ── Financial sentiment lexicon ───────────────────────────────────────────────

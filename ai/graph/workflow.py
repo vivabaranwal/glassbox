@@ -30,12 +30,12 @@ import threading
 from typing import Callable, Optional
 from datetime import datetime, timezone
 
-from schemas.graph_state import GraphState
-from agents.context_extractor  import run_context_extractor
-from agents.quant_gatherer     import run_quant_gatherer
-from agents.sentiment_analyst  import run_sentiment_analyst
-from agents.master_synthesizer import run_master_synthesizer
-from core.sse_logger import sse_log, sse_separator, get_event_log, Channel
+from backend.schemas.graph_state import GraphState
+from ai.agents.context_extractor  import run_context_extractor
+from ai.agents.quant_gatherer     import run_quant_gatherer
+from ai.agents.sentiment_analyst  import run_sentiment_analyst
+from ai.agents.master_synthesizer import run_master_synthesizer
+from backend.core.sse_logger import sse_log, sse_separator, get_event_log, Channel
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -193,7 +193,7 @@ def run_analysis(company_query: str) -> GraphState:
     Returns:
         Final GraphState with synthesis_report populated.
     """
-    from core.sse_logger import _event_log
+    from backend.core.sse_logger import _event_log
     _event_log.clear()   # reset log for fresh run
 
     sse_separator(f"GLASS-BOX  ANALYSIS  START  --  query='{company_query}'")
@@ -215,7 +215,7 @@ def run_analysis(company_query: str) -> GraphState:
 
 def _print_final_report(state: GraphState, elapsed_ms: float) -> None:
     """Pretty-print the synthesis report to console."""
-    from core.sse_logger import ANSI
+    from backend.core.sse_logger import ANSI
     report = state.get("synthesis_report", {})
     if not report:
         print(f"\n{ANSI.RED}[ERR] No synthesis report generated.{ANSI.RESET}")

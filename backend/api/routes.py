@@ -14,8 +14,8 @@ import asyncio
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from graph.workflow import run_analysis
-from core.sse_logger import get_event_log
+from ai.graph.workflow import run_analysis
+from backend.core.sse_logger import get_event_log
 
 router = APIRouter(prefix="/api/v1", tags=["Glass-Box"])
 

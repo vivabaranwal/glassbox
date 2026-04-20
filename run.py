@@ -16,8 +16,8 @@ import os
 # ── Ensure project root is on sys.path ───────────────────────────────────────
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from graph.workflow import run_analysis
-from core.sse_logger import get_event_log
+from ai.graph.workflow import run_analysis
+from backend.core.sse_logger import get_event_log
 
 
 DEMO_QUERIES = ["tata", "reliance", "sbi", "infosys", "hdfc"]

@@ -12,8 +12,8 @@ import time
 import random
 from datetime import datetime, timedelta
 from typing import Optional
-from schemas.graph_state import GraphState
-from core.sse_logger import sse_log, Channel
+from backend.schemas.graph_state import GraphState
+from backend.core.sse_logger import sse_log, Channel
 
 
 # ── Simulated market data repository ─────────────────────────────────────────
